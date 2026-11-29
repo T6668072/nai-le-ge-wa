@@ -1376,7 +1376,7 @@
             <div id="overlayMsg"></div>
             <div class="sub" id="overlaySub"></div>
             <button id="overlayBtn" class="btn"></button>
-            <button id="reviveBtn" class="btn revive" style="display:none">💘 复活（10 金币）</button>
+            <button id="reviveBtn" class="btn revive" style="display:none">💘 复活（2 金币）</button>
         </div>
     </div>
 
@@ -1662,10 +1662,20 @@
         ];
 
         /* ========= 开始页、主题与过关视频素材 ========= */
-        const THEMES = Array.from({ length: 8 }, (_, i) => ({
+        const THEME_NAMES = [
+            '林间荷语',
+            '沙海晚晴',
+            '竹涧月浴',
+            '月下阅星',
+            '云巅仙屿',
+            '深海寻光',
+            '寒溪落雪',
+            '樱桥赴春'
+        ];
+        const THEMES = THEME_NAMES.map((name, i) => ({
             index: i + 1,
-            image: 'assets/themes/theme-' + (i + 1) + '.jpg',
-            name: '奶蛙主题 ' + (i + 1)
+            image: '游戏界面背景图/' + name + '.jpg',
+            name
         }));
         const BABY_EFFECTS = Array.from(
             { length: 5 },
@@ -1891,10 +1901,10 @@
             renderStats();
         }
 
-        /* ========= 金币与工具：通关 +2 币，打乱/移出各 2 币 ========= */
+        /* ========= 金币与工具：通关 +2 币，打乱/移出/复活各 2 币 ========= */
         const SHUFFLE_COST = 2;
         const REMOVE_COST = 2;
-        const REVIVE_COST = 10;
+        const REVIVE_COST = 2;
         let coins = loadCoins();
         function loadCoins() {
             try { return parseInt(localStorage.getItem('yygy-coins')) || 0; } catch (e) { return 0; }
