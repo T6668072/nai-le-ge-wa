@@ -811,6 +811,7 @@
             font-size: clamp(22px, 3.2vw, 34px);
             letter-spacing: .1em;
             text-shadow: 0 3px 12px rgba(0,0,0,.24);
+            margin-bottom: clamp(16px, 3vh, 26px);
         }
         .theme-panel .theme-hint {
             color: rgba(255,255,255,.8);
@@ -1257,7 +1258,6 @@
         <div id="themeScreen" aria-hidden="true">
             <div class="theme-panel">
                 <h2>选择你的奶蛙世界</h2>
-                <p class="theme-hint">每款背景都做过淡化处理，牌面会保持清晰</p>
                 <div id="themeGrid"></div>
                 <button id="themeBackBtn" type="button">返回开始界面</button>
             </div>
@@ -1674,7 +1674,7 @@
         ];
         const THEMES = THEME_NAMES.map((name, i) => ({
             index: i + 1,
-            image: '游戏界面背景图/' + name + '.jpg',
+            image: 'assets/themes/theme-' + (i + 1) + '.jpg',
             name
         }));
         const BABY_EFFECTS = Array.from(
